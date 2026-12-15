@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read ideas, experiences, creativity and reflections by Muhindo Allan on A Youth's Thoughts.">
 
     <title>A Youth's Thoughts | Blog</title>
 
@@ -10,19 +12,89 @@
 
     <style>
         .blog-container {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 40px auto;
             padding: 20px;
         }
 
         .blog-heading {
             text-align: center;
+            padding: 45px 20px;
+            background: linear-gradient(135deg, #103c2b, #287c50);
+            color: white;
+            border-radius: 18px;
             margin-bottom: 35px;
         }
 
         .blog-heading h1 {
-            color: #145c39;
-            font-size: 36px;
+            color: #a5e6b5;
+            font-size: clamp(30px, 5vw, 44px);
+            margin-bottom: 10px;
+        }
+
+        .blog-heading p {
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #176b3b;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        #articleListing {
+            padding: 25px 0;
+            text-align: left;
+        }
+
+        #articleListing h2 {
+            color: #103c2b;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            margin: 20px 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #c9ddce;
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #287c50;
+            box-shadow: 0 0 0 3px rgba(40,124,80,.12);
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px;
+        }
+
+        .category-btn {
+            border: 1px solid #287c50;
+            background: white;
+            color: #176b3b;
+            padding: 9px 17px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #176b3b;
+            color: white;
         }
 
         .article-grid {
@@ -33,46 +105,102 @@
 
         .article-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 5px 20px rgba(16,60,43,.08);
+            transition: transform .25s, box-shadow .25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(16,60,43,.14);
         }
 
         .article-card img {
             width: 100%;
-            height: 200px;
+            height: 210px;
             object-fit: cover;
         }
 
         .article-card-content {
-            padding: 20px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .article-card h2 {
-            color: #145c39;
-            margin-bottom: 10px;
+        .article-category {
+            display: inline-block;
+            color: #176b3b;
+            background: #eaf6ed;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            width: fit-content;
+        }
+
+        .article-card h3 {
+            color: #103c2b;
+            font-size: 21px;
+            margin: 14px 0 10px;
         }
 
         .article-card p {
+            color: #64766b;
             margin-bottom: 15px;
+            font-size: 15px;
         }
 
-        .article-card a,
-        .back-link {
+        .article-date {
+            color: #64766b;
+            font-size: 13px;
+            margin-top: auto;
+            padding-bottom: 15px;
+        }
+
+        .read-button {
             display: inline-block;
             background: #176b3b;
             color: white;
-            padding: 10px 18px;
-            border-radius: 6px;
+            padding: 11px 18px;
+            border-radius: 7px;
             text-decoration: none;
+            text-align: center;
+        }
+
+        .read-button:hover {
+            background: #103c2b;
+        }
+
+        #loadingMessage {
+            color: #64766b;
+            margin: 20px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: #eaf6ed;
+            padding: 35px 20px;
+            border-radius: 12px;
+            color: #176b3b;
         }
 
         .article-content {
             background: white;
-            padding: 30px;
-            border-radius: 12px;
+            padding: 35px;
+            border-radius: 14px;
             line-height: 1.9;
-            white-space: pre-wrap;
+            white-space: normal;
+            box-shadow: 0 5px 20px rgba(16,60,43,.08);
+            overflow-wrap: anywhere;
+        }
+
+        .article-content h1 {
+            color: #145c39;
+            margin: 15px 0;
         }
 
         .article-content img {
@@ -81,26 +209,32 @@
             margin: 20px 0;
         }
 
-        .article-content h1 {
-            color: #145c39;
-        }
-
-        .article-date {
-            color: #65776b;
-            margin: 10px 0 20px;
+        .article-body {
+            white-space: pre-wrap;
+            line-height: 1.9;
+            color: #304d3b;
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
         @media(max-width:600px) {
-            .blog-heading h1 {
-                font-size: 27px;
+            .blog-container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .blog-heading {
+                padding: 30px 15px;
             }
 
             .article-content {
-                padding: 18px;
+                padding: 20px;
+            }
+
+            .article-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -112,28 +246,68 @@
 
 <body>
 
-    <div class="blog-container">
+    <main class="blog-container">
 
         <div class="blog-heading">
             <h1>A Youth's Thoughts</h1>
             <p>Ideas, experiences, creativity and reflections by Muhindo Allan.</p>
         </div>
 
-        <a href="../index.html" class="back-link">← Back to Home</a>
+        <a href="../index.html" class="back-link">&larr; Back to Home</a>
 
         <section id="articleListing">
+
+            <h2>Explore Our Articles</h2>
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="articleSearch"
+                    placeholder="Search articles by title, topic or keyword..."
+                    aria-label="Search articles">
+            </div>
+
+            <h3>Browse by Category</h3>
+
+            <div id="categoryFilters" class="category-filters">
+                <button type="button" class="category-btn active" data-category="all">
+                    All Articles
+                </button>
+            </div>
+
             <h2>Latest Articles</h2>
+
             <p id="loadingMessage">Loading articles...</p>
+
             <div id="articleGrid" class="article-grid"></div>
+<div class="share-section light-section">
+    <h2>Share A Youth's Thoughts</h2>
+    <p>Enjoying these ideas? Share the blog with friends and let more people join the conversation.</p>
+
+    <div class="share-buttons"
+         data-share-title="A Youth's Thoughts | Muhindo Allan"
+         data-share-text="Explore ideas, experiences, creativity and reflections on A Youth's Thoughts.">
+
+        <button type="button" data-share="whatsapp">WhatsApp</button>
+        <button type="button" data-share="facebook">Facebook</button>
+        <button type="button" data-share="linkedin">LinkedIn</button>
+        <button type="button" data-share="x">X</button>
+        <button type="button" data-share="copy">Copy Link</button>
+    </div>
+
+    <p class="share-message" aria-live="polite"></p>
+</div>
+
         </section>
 
         <section id="singleArticle" class="hidden">
             <div id="articleDetails" class="article-content"></div>
             <br>
-            <a href="index.html" class="back-link">← Back to Articles</a>
+            <a href="index.html" class="back-link">&larr; Back to Articles</a>
         </section>
 
-    </div>
+    </main>
+<script src="../script.js"></script>
 
 </body>
 </html>

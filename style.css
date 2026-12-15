@@ -374,3 +374,57 @@ a:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+/* WEBSITE SHARING SECTION */
+
+.share-section {
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.share-section p {
+    max-width: 650px;
+    margin: 15px auto;
+    line-height: 1.7;
+}
+
+.share-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.share-buttons button {
+    background: #287c50;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.share-buttons button:hover {
+    background: #103c2b;
+    transform: translateY(-2px);
+}
+
+#share-message {
+    color: #287c50;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+@media (max-width: 500px) {
+    .share-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .share-buttons button {
+        width: 100%;
+        max-width: 260px;
+    }
+}
