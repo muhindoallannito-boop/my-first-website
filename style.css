@@ -129,3 +129,27 @@ footer {
         font-size: 38px;
     }
 }
+/* PROFILE PICTURE */
+.profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid #a5e6b5;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 750px) {
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+}
+
