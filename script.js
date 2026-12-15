@@ -12,7 +12,12 @@ document.addEventListener("click", async function (event) {
 
     const shareType = button.dataset.share;
 
-    const pageURL = window.location.href.split("#")[0];
+    const params = new URLSearchParams(window.location.search);
+const articleSlug = params.get("article");
+
+const pageURL = articleSlug
+    ? `https://ayouths-thoughts-previews.muhindoallannito.workers.dev/article/${encodeURIComponent(articleSlug)}`
+    : window.location.href.split("#")[0];
 
     const title = container.dataset.shareTitle ||
         document.title;
