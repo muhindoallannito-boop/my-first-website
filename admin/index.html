@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | A Youth's Thoughts</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/supabase.js"></script>
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>A Youth's Thoughts</h1>
+            <p>Private Publishing Dashboard</p>
+        </header>
+
+        <section id="loginSection" class="card">
+            <h2>Administrator Login</h2>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input type="email" id="email" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </section>
+
+        <section id="dashboardSection" hidden>
+
+            <div class="dashboard-heading">
+                <h2>Welcome, Allan</h2>
+                <button id="logoutButton">Logout</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Articles</h3>
+                    <p id="totalArticles">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Published</h3>
+                    <p id="publishedArticles">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Drafts</h3>
+                    <p id="draftArticles">0</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 id="formHeading">Write a New Article</h2>
+
+                <form id="articleForm">
+
+                    <label>Article Title</label>
+                    <input type="text" id="articleTitle" required>
+
+                    <label>Short Introduction</label>
+                    <textarea id="articleExcerpt" rows="3"></textarea>
+
+                    <label>Category</label>
+                    <input type="text" id="articleCategory" value="General">
+
+                    <label>Cover Image</label>
+                    <input type="file" id="coverImage" accept="image/jpeg,image/png,image/webp">
+
+                    <label>Article Content</label>
+                    <textarea id="articleContent" rows="12" required></textarea>
+
+                    <button type="button" id="draftButton">Save Draft</button>
+                    <button type="submit">Publish Article</button>
+                    <button type="button" id="cancelEditButton" hidden>Cancel Edit</button>
+
+                </form>
+
+                <p id="articleMessage"></p>
+            </div>
+
+            <div class="card">
+                <h2>Your Articles</h2>
+                <div id="articleList">Loading articles...</div>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
