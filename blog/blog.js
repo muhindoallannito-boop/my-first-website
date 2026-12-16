@@ -220,7 +220,7 @@ async function loadSingleArticle(slug) {
 
     const { data, error } = await supabaseClient
         .from("articles")
-        .select("title,content,category,cover_image_url,published_at")
+        .select("title,excerpt,content,category,cover_image_url,published_at")
         .eq("slug", slug)
         .eq("status", "published")
         .maybeSingle();
@@ -277,6 +277,49 @@ async function loadSingleArticle(slug) {
     `;
 
     document.title = data.title + " | A Youth's Thoughts";
+
+const seoDescription = (data.excerpt || data.content || "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+
+function setMeta(name, content, isProperty = false) {
+    const attribute = isProperty ? "property" : "name";
+    let element = document.querySelector(
+        `meta[${attribute}="${name}"]`
+    );
+
+    if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, name);
+        document.head.appendChild(element);
+    }
+
+    element.setAttribute("content", content);
+}
+
+setMeta("description", seoDescription);
+setMeta("og:type", "article", true);
+setMeta("og:title", data.title + " | A Youth's Thoughts", true);
+setMeta("og:description", seoDescription, true);
+setMeta("og:image", imageURL, true);
+setMeta("twitter:card", "summary_large_image");
+setMeta("twitter:title", data.title + " | A Youth's Thoughts");
+setMeta("twitter:description", seoDescription);
+setMeta("twitter:image", imageURL);
+
+let canonical = document.querySelector('link[rel="canonical"]');
+
+if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+}
+
+canonical.href = window.location.origin +
+    window.location.pathname +
+    "?article=" + encodeURIComponent(slug);
 }
 
 async function initializeBlog() {
