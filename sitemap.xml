@@ -1,9 +1,22 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://muhindoallannito-boop.github.io/my-first-website/</loc></url>
+  <url><loc>https://muhindoallannito-boop.github.io/my-first-website/blog/</loc></url>
+  
   <url>
-    <loc>https://muhindoallannito-boop.github.io/my-first-website/</loc>
+    <loc>https://muhindoallannito-boop.github.io/my-first-website/blog/?article=welcome-to-a-youth-s-thoughts</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://muhindoallannito-boop.github.io/my-first-website/blog/</loc>
+    <loc>https://muhindoallannito-boop.github.io/my-first-website/blog/?article=the-pressure-to-succeed</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://muhindoallannito-boop.github.io/my-first-website/blog/?article=testing-my-blog-connection</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://muhindoallannito-boop.github.io/my-first-website/blog/?article=my-first-photo-story</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
